@@ -1,0 +1,40 @@
+name: MavsdkExample
+options:
+  bundleIdPrefix: io.mavlink.mavsdk
+  deploymentTarget:
+    iOS: "16.0"
+packages:
+  # In your own app, use the repository instead:
+  #   url: https://github.com/JonasVautherin/mavsdk-swift-ffi
+  #   branch: main
+  Mavsdk:
+    path: ..
+targets:
+  MavsdkExample:
+    type: application
+    platform: iOS
+    sources: [Sources, Assets.xcassets]
+    dependencies:
+      - package: Mavsdk
+        product: Mavsdk
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: MAVSDK Example
+        UILaunchScreen: {}
+        # iOS asks for this before the app can talk to a drone on the network.
+        NSLocalNetworkUsageDescription: Connects to the drone.
+        # Cameras serve their photos over plain HTTP.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        SWIFT_VERSION: "6.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        # The test build of MAVSDK has no Intel slice.
+        "EXCLUDED_ARCHS[sdk=iphonesimulator*]": x86_64
