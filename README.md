@@ -63,3 +63,4 @@ In the simulator, "PX4 simulator" connects to a [PX4 SITL](https://docs.px4.io/m
 
 - Apple silicon only: there is no build for Intel Macs, nor for their iOS simulators. If Xcode builds for `x86_64` anyway, set `EXCLUDED_ARCHS[sdk=iphonesimulator*]` to `x86_64`, as in [`Example/project.yml`](Example/project.yml).
 - The library is committed here as `cmavsdk.xcframework`. Releases will download it instead.
+- There are no debug symbols (dSYM), so crash reports only show addresses inside of MAVSDK. Xcode warns about it when uploading an app. Releases will have them.
